@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ネジ外しパズル</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- タイトル画面 -->
+        <div id="title-screen" class="screen active">
+            <div class="title-content">
+                <div class="title-icon">🔩</div>
+                <h1>ネジ外しパズル</h1>
+                <p class="subtitle">プレートを固定しているネジを外そう！</p>
+                <button id="start-btn" class="btn btn-primary">ゲームスタート</button>
+            </div>
+        </div>
+
+        <!-- レベル選択画面 -->
+        <div id="level-screen" class="screen">
+            <div class="header">
+                <button id="back-to-title" class="btn btn-icon">←</button>
+                <h2>レベル選択</h2>
+                <div class="spacer"></div>
+            </div>
+            <div id="level-grid" class="level-grid"></div>
+        </div>
+
+        <!-- ゲーム画面 -->
+        <div id="game-screen" class="screen">
+            <div class="header">
+                <button id="back-to-levels" class="btn btn-icon">←</button>
+                <h2 id="level-title">レベル 1</h2>
+                <button id="retry-btn" class="btn btn-icon">↻</button>
+            </div>
+            <div id="game-area">
+                <canvas id="game-canvas"></canvas>
+            </div>
+            <div id="screw-holder">
+                <p>ネジ置き場（最大5本）</p>
+                <div id="holder-slots"></div>
+            </div>
+        </div>
+
+        <!-- クリア画面 -->
+        <div id="clear-screen" class="screen">
+            <div class="clear-content">
+                <div class="clear-icon">🎉</div>
+                <h2>クリア！</h2>
+                <p id="clear-message"></p>
+                <div class="clear-buttons">
+                    <button id="next-level-btn" class="btn btn-primary">次のレベル</button>
+                    <button id="back-to-levels-2" class="btn btn-secondary">レベル選択</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ゲームオーバー画面 -->
+        <div id="gameover-screen" class="screen">
+            <div class="clear-content">
+                <div class="clear-icon">😵</div>
+                <h2>ゲームオーバー</h2>
+                <p>ネジ置き場がいっぱいになりました...</p>
+                <div class="clear-buttons">
+                    <button id="retry-btn-2" class="btn btn-primary">もう一度</button>
+                    <button id="back-to-levels-3" class="btn btn-secondary">レベル選択</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
