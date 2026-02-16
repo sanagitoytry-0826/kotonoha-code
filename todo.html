@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODOリスト</title>
+    <link rel="stylesheet" href="todo.css">
+</head>
+<body>
+    <div id="app">
+        <!-- ヘッダー -->
+        <header class="app-header">
+            <h1>TODOリスト</h1>
+            <a href="index.html" class="nav-link">パズルゲームへ</a>
+        </header>
+
+        <!-- タスク追加フォーム -->
+        <section id="add-task-section">
+            <form id="add-task-form">
+                <div class="form-row-main">
+                    <input type="text" id="task-title-input"
+                           placeholder="新しいタスクを入力..."
+                           maxlength="100" required>
+                    <button type="button" id="toggle-details-btn" class="btn btn-secondary" title="詳細を表示">▼</button>
+                    <button type="submit" id="add-task-btn" class="btn btn-primary">追加</button>
+                </div>
+                <div id="form-details" class="form-details hidden">
+                    <textarea id="task-desc-input"
+                              placeholder="説明（任意）"
+                              maxlength="500" rows="2"></textarea>
+                    <div class="form-row">
+                        <select id="task-category-select">
+                            <option value="">カテゴリなし</option>
+                        </select>
+                        <input type="date" id="task-due-input">
+                        <select id="task-priority-select">
+                            <option value="low">低</option>
+                            <option value="medium" selected>中</option>
+                            <option value="high">高</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="form-error" class="form-error hidden"></div>
+            </form>
+        </section>
+
+        <!-- フィルタ/ソートバー -->
+        <section id="filter-bar">
+            <div class="status-tabs">
+                <button class="tab active" data-status="all">すべて</button>
+                <button class="tab" data-status="active">未完了</button>
+                <button class="tab" data-status="completed">完了</button>
+            </div>
+            <div class="filter-controls">
+                <select id="filter-category">
+                    <option value="">全カテゴリ</option>
+                </select>
+                <button type="button" id="manage-categories-btn" class="btn btn-icon" title="カテゴリ管理">⚙</button>
+                <select id="filter-priority">
+                    <option value="">全優先度</option>
+                    <option value="high">高</option>
+                    <option value="medium">中</option>
+                    <option value="low">低</option>
+                </select>
+                <select id="sort-select">
+                    <option value="createdAt">作成日順</option>
+                    <option value="dueDate">期限順</option>
+                    <option value="priority">優先度順</option>
+                    <option value="title">タイトル順</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- タスク件数サマリー -->
+        <div id="task-summary"></div>
+
+        <!-- タスクリスト -->
+        <main id="task-list"></main>
+
+        <!-- 空状態表示 -->
+        <div id="empty-state" class="hidden">
+            <div class="empty-icon">📝</div>
+            <p id="empty-message">タスクを追加してみましょう！</p>
+        </div>
+
+        <!-- 編集モーダル -->
+        <div id="edit-modal" class="modal hidden">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <h2>タスクを編集</h2>
+                <form id="edit-task-form">
+                    <input type="hidden" id="edit-task-id">
+                    <div class="form-group">
+                        <label for="edit-task-title">タイトル</label>
+                        <input type="text" id="edit-task-title" maxlength="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-task-desc">説明</label>
+                        <textarea id="edit-task-desc" maxlength="500" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-task-category">カテゴリ</label>
+                        <select id="edit-task-category">
+                            <option value="">カテゴリなし</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-task-due">期限</label>
+                            <input type="date" id="edit-task-due">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-task-priority">優先度</label>
+                            <select id="edit-task-priority">
+                                <option value="low">低</option>
+                                <option value="medium">中</option>
+                                <option value="high">高</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="edit-form-error" class="form-error hidden"></div>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn btn-primary">保存</button>
+                        <button type="button" id="cancel-edit-btn" class="btn btn-secondary">キャンセル</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- カテゴリ管理モーダル -->
+        <div id="category-modal" class="modal hidden">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <h2>カテゴリ管理</h2>
+                <div id="category-list"></div>
+                <form id="add-category-form">
+                    <div class="form-row">
+                        <input type="text" id="category-name-input"
+                               placeholder="新しいカテゴリ名"
+                               maxlength="30">
+                        <div id="color-picker" class="color-picker"></div>
+                        <button type="submit" class="btn btn-primary btn-small">追加</button>
+                    </div>
+                    <div id="category-form-error" class="form-error hidden"></div>
+                </form>
+                <div class="modal-actions">
+                    <button type="button" id="close-category-modal-btn" class="btn btn-secondary">閉じる</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 削除確認ダイアログ -->
+        <div id="confirm-dialog" class="modal hidden">
+            <div class="modal-overlay"></div>
+            <div class="modal-content modal-small">
+                <p id="confirm-message">このタスクを削除しますか？</p>
+                <div class="modal-actions">
+                    <button id="confirm-yes-btn" class="btn btn-danger">削除</button>
+                    <button id="confirm-no-btn" class="btn btn-secondary">キャンセル</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="todo.js"></script>
+</body>
+</html>
